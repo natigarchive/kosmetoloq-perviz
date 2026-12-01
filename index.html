@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Kosmetoloq Pərviz — Estetik Tibb & Kosmetologiya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root[data-theme="light"] {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-2: #f2efe9;
+      --text: #16202a;
+      --muted: #5b6775;
+      --line: rgba(22, 32, 42, 0.1);
+      --primary: #0f4c5c;
+      --primary-soft: rgba(15, 76, 92, 0.1);
+      --gold: #b08946;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0d1318;
+      --surface: #131c23;
+      --surface-2: #19242d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --line: rgba(255, 255, 255, 0.1);
+      --primary: #2a9d8f;
+      --primary-soft: rgba(42, 157, 143, 0.15);
+      --gold: #d4af37;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    .wrap { width: min(1140px, 92%); margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 74px; flex-wrap: wrap;
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem; font-weight: 700; letter-spacing: -0.01em;
+    }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--primary); }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lang-group {
+      display: flex; border: 1px solid var(--line); border-radius: 999px;
+      padding: 2px; background: var(--surface);
+    }
+    .lang-btn {
+      border: 0; background: transparent; padding: 5px 10px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 700; cursor: pointer; color: var(--muted);
+    }
+    .lang-btn.active { background: var(--primary); color: #fff; }
+
+    .btn, .icon-btn {
+      border: 1px solid var(--line); background: var(--surface);
+      padding: 9px 16px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: 0.2s ease;
+    }
+    .btn:hover, .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.92; color: #fff; border-color: var(--primary); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 54px;
+      border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center;
+    }
+    .kicker {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 4.8vw, 4rem);
+      line-height: 1.08; margin-bottom: 16px;
+    }
+    .hero-lead { color: var(--muted); font-size: 1.04rem; max-width: 580px; margin-bottom: 26px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .doctor-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-top: 4px solid var(--gold); border-radius: 22px; padding: 28px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.05);
+    }
+    .doctor-card .handle { color: var(--gold); font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+    .doctor-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; margin-bottom: 10px; }
+    .doctor-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .pillars {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      padding-top: 16px; border-top: 1px solid var(--line); text-align: center;
+    }
+    .pillars strong { display: block; font-size: 0.95rem; color: var(--primary); }
+    .pillars span { font-size: 0.75rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 60px 0; border-bottom: 1px solid var(--line); }
+    .sec-head { margin-bottom: 30px; }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.6vw, 2.75rem); margin-bottom: 6px;
+    }
+    .sec-sub { color: var(--muted); max-width: 560px; font-size: 0.96rem; }
+
+    /* Services Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .pill {
+      display: inline-block; align-self: flex-start;
+      background: var(--primary-soft); color: var(--primary);
+      padding: 4px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+    }
+    .card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; margin: 8px 0 6px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .card-link { color: var(--gold); font-weight: 700; font-size: 0.88rem; }
+
+    /* Booking & Info */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
+    }
+    .panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; margin-bottom: 10px; }
+    .panel p.desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .check-list { list-style: none; display: grid; gap: 10px; margin-bottom: 20px; }
+    .check-list li {
+      background: var(--surface-2); border: 1px solid var(--line);
+      padding: 12px 15px; border-radius: 12px; font-size: 0.9rem;
+    }
+
+    form { display: grid; gap: 12px; }
+    input, select, textarea {
+      width: 100%; background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 12px; padding: 12px 14px; font-size: 0.92rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    .status { font-size: 0.88rem; color: var(--primary); font-weight: 600; min-height: 20px; }
+
+    footer { padding: 30px 0; color: var(--muted); font-size: 0.88rem; }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 900px) {
+      .hero, .grid-3, .two-col { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">Dr. <span>Pərviz</span></a>
+      <nav class="nav-links">
+        <a href="#services" data-i18n="nav_services">Prosedurlar</a>
+        <a href="#blog" data-i18n="nav_blog">Bloq & Tövsiyələr</a>
+        <a href="#booking" data-i18n="nav_book">Konsultasiya</a>
+        <a href="https://instagram.com/kosmetoloq_perviz" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <div class="controls">
+        <div class="lang-group">
+          <button class="lang-btn active" data-lang="az">AZ</button>
+          <button class="lang-btn" data-lang="tr">TR</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="icon-btn" id="themeBtn" title="Theme">◐</button>
+        <a href="#booking" class="btn btn-primary" data-i18n="cta_book">Qəbula Yazıl</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="kicker" data-i18n="kicker">DR. KOSMETOLOQ PƏRVİZ • ESTETİK TİBB</span>
+        <h1 data-i18n="hero_title">Təbii gözəlliyi qoruyan elmi və estetik yanaşma.</h1>
+        <p class="hero-lead" data-i18n="hero_lead">
+          Fərdi üz anatomiyasına uyğun, təhlükəsiz və sertifikatlı kosmetoloji prosedurlar.
+          Sağlam dəri və təbii görünüş üçün peşəkar konsultasiya.
+        </p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary" data-i18n="hero_cta1">Konsultasiyaya Yazıl</a>
+          <a href="https://instagram.com/kosmetoloq_perviz" target="_blank" rel="noopener" class="btn">
+            @kosmetoloq_perviz ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="doctor-card">
+          <div class="handle">@kosmetoloq_perviz</div>
+          <h3 data-i18n="card_title">Fərdi Estetik Planlama</h3>
+          <p data-i18n="card_desc">
+            Hər pasiyent üçün dəri tipinə və üz cizgilərinə uyğun, həddi aşmayan, təbii nəticə hədəflənir.
+          </p>
+          <div class="pillars">
+            <div><strong>100%</strong><span data-i18n="p1">Sertifikatlı</span></div>
+            <div><strong>Fərdi</strong><span data-i18n="p2">Yanaşma</span></div>
+            <div><strong>Təbii</strong><span data-i18n="p3">Nəticə</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-i18n="srv_title">Əsas Prosedurlar</h2>
+          <p class="sec-sub" data-i18n="srv_sub">Müasir estetik tibb və dəriyə qulluq istiqamətləri.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="pill" data-i18n="tag_inj">İnyeksion</span>
+              <h3 data-i18n="s1_t">Kontur Plastika & Dolğular</h3>
+              <p data-i18n="s1_d">Dodaq, almacıq sümüyü, çənə xətti və burun-dodaq qırışlarının təbii korreksiyası.</p>
+            </div>
+            <a href="#booking" class="card-link" data-i18n="book_link">Qəbula yazıl →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="pill" data-i18n="tag_anti">Anti-Age</span>
+              <h3 data-i18n="s2_t">Botulinoterapiya (Botoks)</h3>
+              <p data-i18n="s2_d">Mimik qırışların yumşaldılması, üz ifadəsini dondurmadan təravətli görünüşün bərpası.</p>
+            </div>
+            <a href="#booking" class="card-link" data-i18n="book_link">Qəbula yazıl →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="pill" data-i18n="tag_skin">Dəri Baxımı</span>
+              <h3 data-i18n="s3_t">Biorevitalizasiya & Mezoterapiya</h3>
+              <p data-i18n="s3_d">Dərinin dərin nəmləndirilməsi, elastikliyin artırılması və sağlam parıltının qaytarılması.</p>
+            </div>
+            <a href="#booking" class="card-link" data-i18n="book_link">Qəbula yazıl →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-i18n="blog_title">Pasiyent Bloqu & Tövsiyələr</h2>
+          <p class="sec-sub" data-i18n="blog_sub">Prosedurlardan əvvəl və sonra bilməli olduğunuz vacib məqamlar.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="pill">Baxım</span>
+              <h3 data-i18n="b1_t">Prosedurdan sonra ilk 48 saat qaydaları</h3>
+              <p data-i18n="b1_d">İnyeksion prosedurlardan sonra sauna, intensiv idman və günəşdən qorunma tövsiyələri.</p>
+            </div>
+            <a href="https://instagram.com/kosmetoloq_perviz" target="_blank" rel="noopener" class="card-link">Instagram-da bax ↗</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="pill">Təhlükəsizlik</span>
+              <h3 data-i18n="b2_t">Sertifikatlı preparat seçimi niyə vacibdir?</h3>
+              <p data-i18n="b2_d">Orijinal preparatların pasiyentin gözü önündə açılması və sağlamlıq təhlükəsizliyi.</p>
+            </div>
+            <a href="https://instagram.com/kosmetoloq_perviz" target="_blank" rel="noopener" class="card-link">Instagram-da bax ↗</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="pill">Estetika</span>
+              <h3 data-i18n="b3_t">Təbii üz proporsiyalarının qorunması</h3>
+              <p data-i18n="b3_d">Həddindən artıq həcm əvəzinə üzün öz gözəlliyini vurğulayan minimal toxunuşlar.</p>
+            </div>
+            <a href="https://instagram.com/kosmetoloq_perviz" target="_blank" rel="noopener" class="card-link">Instagram-da bax ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="wrap two-col">
+        <div class="panel">
+          <h3 data-i18n="why_title">Niyə Dr. Kosmetoloq Pərviz?</h3>
+          <p class="desc" data-i18n="why_desc">Klinik gigiyena, düzgün diaqnostika və fərdi pasiyent yanaşması.</p>
+          <ul class="check-list">
+            <li data-i18n="w1">✓ Prosedurdan əvvəl ətraflı üz və dəri analizi</li>
+            <li data-i18n="w2">✓ Beynəlxalq sertifikatlı və orijinal preparatlar</li>
+            <li data-i18n="w3">✓ Prosedur sonrası həkim nəzarəti və dəstək</li>
+          </ul>
+          <a href="https://instagram.com/kosmetoloq_perviz" target="_blank" rel="noopener" class="btn">
+            Instagram Direct: @kosmetoloq_perviz ↗
+          </a>
+        </div>
+
+        <div class="panel">
+          <h3 data-i18n="form_title">Onlayn Qəbula Yazıl</h3>
+          <p class="desc" data-i18n="form_desc">Məlumatlarınızı buraxın, sizinlə ən qısa zamanda əlaqə saxlanılsın.</p>
+          <form id="bookForm">
+            <input type="text" required placeholder="Ad və Soyad" />
+            <input type="tel" required placeholder="Telefon nömrəsi (+994...)" />
+            <select>
+              <option>Ümumi Konsultasiya</option>
+              <option>Kontur Plastika / Dolğu</option>
+              <option>Botulinoterapiya (Botoks)</option>
+              <option>Biorevitalizasiya / Mezoterapiya</option>
+              <option>Dəri Baxımı / Çistka</option>
+            </select>
+            <textarea rows="3" placeholder="Qeydiniz və ya uyğun gün/saat..."></textarea>
+            <button type="submit" class="btn btn-primary" data-i18n="submit_btn">Müraciət Göndər</button>
+            <div class="status" id="bookStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div>© <span id="yr"></span> <strong>Dr. Kosmetoloq Pərviz</strong></div>
+      <div><a href="https://instagram.com/kosmetoloq_perviz" target="_blank" rel="noopener">instagram.com/kosmetoloq_perviz</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const UI = {
+      az: {
+        nav_services: "Prosedurlar", nav_blog: "Bloq & Tövsiyələr", nav_book: "Konsultasiya", cta_book: "Qəbula Yazıl",
+        kicker: "DR. KOSMETOLOQ PƏRVİZ • ESTETİK TİBB",
+        hero_title: "Təbii gözəlliyi qoruyan elmi və estetik yanaşma.",
+        hero_lead: "Fərdi üz anatomiyasına uyğun, təhlükəsiz və sertifikatlı kosmetoloji prosedurlar. Sağlam dəri və təbii görünüş üçün peşəkar konsultasiya.",
+        hero_cta1: "Konsultasiyaya Yazıl", card_title: "Fərdi Estetik Planlama",
+        card_desc: "Hər pasiyent üçün dəri tipinə və üz cizgilərinə uyğun, həddi aşmayan, təbii nəticə hədəflənir.",
+        p1: "Sertifikatlı", p2: "Yanaşma", p3: "Nəticə",
+        srv_title: "Əsas Prosedurlar", srv_sub: "Müasir estetik tibb və dəriyə qulluq istiqamətləri.",
+        tag_inj: "İnyeksion", s1_t: "Kontur Plastika & Dolğular", s1_d: "Dodaq, almacıq sümüyü, çənə xətti və burun-dodaq qırışlarının təbii korreksiyası.",
+        tag_anti: "Anti-Age", s2_t: "Botulinoterapiya (Botoks)", s2_d: "Mimik qırışların yumşaldılması, üz ifadəsini dondurmadan təravətli görünüşün bərpası.",
+        tag_skin: "Dəri Baxımı", s3_t: "Biorevitalizasiya & Mezoterapiya", s3_d: "Dərinin dərin nəmləndirilməsi, elastikliyin artırılması və sağlam parıltının qaytarılması.",
+        book_link: "Qəbula yazıl →", blog_title: "Pasiyent Bloqu & Tövsiyələr",
+        blog_sub: "Prosedurlardan əvvəl və sonra bilməli olduğunuz vacib məqamlar.",
+        b1_t: "Prosedurdan sonra ilk 48 saat qaydaları", b1_d: "İnyeksion prosedurlardan sonra sauna, intensiv idman və günəşdən qorunma tövsiyələri.",
+        b2_t: "Sertifikatlı preparat seçimi niyə vacibdir?", b2_d: "Orijinal preparatların pasiyentin gözü önündə açılması və sağlamlıq təhlükəsizliyi.",
+        b3_t: "Təbii üz proporsiyalarının qorunması", b3_d: "Həddindən artıq həcm əvəzinə üzün öz gözəlliyini vurğulayan minimal toxunuşlar.",
+        why_title: "Niyə Dr. Kosmetoloq Pərviz?", why_desc: "Klinik gigiyena, düzgün diaqnostika və fərdi pasiyent yanaşması.",
+        w1: "✓ Prosedurdan əvvəl ətraflı üz və dəri analizi",
+        w2: "✓ Beynəlxalq sertifikatlı və orijinal preparatlar",
+        w3: "✓ Prosedur sonrası həkim nəzarəti və dəstək",
+        form_title: "Onlayn Qəbula Yazıl", form_desc: "Məlumatlarınızı buraxın, sizinlə ən qısa zamanda əlaqə saxlanılsın.",
+        submit_btn: "Müraciət Göndər", sent: "Müraciətiniz qeydə alındı! Əlaqə üçün @kosmetoloq_perviz."
+      },
+      tr: {
+        nav_services: "Uygulamalar", nav_blog: "Blog & Öneriler", nav_book: "Konsültasyon", cta_book: "Randevu Al",
+        kicker: "DR. KOZMETOLOG PERVİZ • ESTETİK TIP",
+        hero_title: "Doğal güzelliği koruyan bilimsel ve estetik yaklaşım.",
+        hero_lead: "Kişisel yüz anatomisine uygun, güvenli ve sertifikalı kozmetolojik uygulamalar. Sağlıklı cilt ve doğal görünüm için profesyonel danışmanlık.",
+        hero_cta1: "Randevu Oluştur", card_title: "Kişisel Estetik Planlama",
+        card_desc: "Her danışan için cilt tipine ve yüz hatlarına uygun, abartıdan uzak doğal sonuçlar hedeflenir.",
+        p1: "Sertifikalı", p2: "Yaklaşım", p3: "Sonuç",
+        srv_title: "Başlıca Uygulamalar", srv_sub: "Modern estetik tıp ve cilt bakımı çözümleri.",
+        tag_inj: "Enjeksiyon", s1_t: "Kontur Plastiği & Dolgular", s1_d: "Dudak, elmacık kemiği, çene hattı ve nazolabial çizgilerin doğal düzeltilmesi.",
+        tag_anti: "Anti-Age", s2_t: "Botulinum Toksin (Botoks)", s2_d: "Mimik kırışıklıklarının yumuşatılması, yüz ifadesini dondurmadan taze bir görünüm.",
+        tag_skin: "Cilt Bakımı", s3_t: "Biyorevitalizasyon & Mezoterapi", s3_d: "Cildin derinlemesine nemlendirilmesi, elastikiyet artışı ve sağlıklı ışıltı.",
+        book_link: "Randevu al →", blog_title: "Danışan Blogu & Öneriler",
+        blog_sub: "İşlem öncesi ve sonrası bilmeniz gereken önemli noktalar.",
+        b1_t: "İşlem sonrası ilk 48 saat kuralları", b1_d: "Enjeksiyon uygulamaları sonrası sauna, yoğun spor ve güneşten korunma önerileri.",
+        b2_t: "Sertifikalı ürün seçimi neden önemlidir?", b2_d: "Orijinal ürünlerin danışan yanında açılması ve sağlık güvenliği.",
+        b3_t: "Doğal yüz oranlarının korunması", b3_d: "Aşırı hacim yerine yüzün kendi güzelliğini öne çıkaran minimal dokunuşlar.",
+        why_title: "Neden Dr. Kozmetolog Perviz?", why_desc: "Klinik hijyen, doğru analiz ve kişiye özel yaklaşım.",
+        w1: "✓ İşlem öncesi detaylı yüz ve cilt analizi",
+        w2: "✓ Uluslararası sertifikalı ve orijinal ürünler",
+        w3: "✓ İşlem sonrası doktor takibi ve destek",
+        form_title: "Online Randevu", form_desc: "Bilgilerinizi bırakın, en kısa sürede sizinle iletişime geçelim.",
+        submit_btn: "Başvuru Gönder", sent: "Başvurunuz alındı! İletişim: @kosmetoloq_perviz."
+      },
+      ru: {
+        nav_services: "Процедуры", nav_blog: "Блог и советы", nav_book: "Консультация", cta_book: "Записаться",
+        kicker: "ДР. КОСМЕТОЛОГ ПЕРВИЗ • ЭСТЕТИЧЕСКАЯ МЕДИЦИНА",
+        hero_title: "Научный и эстетический подход к естественной красоте.",
+        hero_lead: "Безопасные и сертифицированные косметологические процедуры с учётом индивидуальной анатомии лица.",
+        hero_cta1: "Записаться на приём", card_title: "Индивидуальное планирование",
+        card_desc: "Для каждого пациента подбирается деликатная коррекция с сохранением естественной мимики.",
+        p1: "Сертификаты", p2: "Подход", p3: "Результат",
+        srv_title: "Основные процедуры", srv_sub: "Современные направления эстетической косметологии.",
+        tag_inj: "Инъекции", s1_t: "Контурная пластика и филлеры", s1_d: "Естественная коррекция губ, скул, линии подбородка и носогубных складок.",
+        tag_anti: "Anti-Age", s2_t: "Ботулинотерапия (Ботокс)", s2_d: "Мягкое разглаживание мимических морщин без эффекта «маски».",
+        tag_skin: "Уход за кожей", s3_t: "Биоревитализация и мезотерапия", s3_d: "Глубокое увлажнение, повышение упругости и здоровое сияние кожи.",
+        book_link: "Записаться →", blog_title: "Блог для пациентов",
+        blog_sub: "Важные рекомендации до и после косметологических процедур.",
+        b1_t: "Правила первых 48 часов после процедуры", b1_d: "Рекомендации по сауне, спорту и защите от солнца после инъекций.",
+        b2_t: "Почему важны сертифицированные препараты?", b2_d: "Вскрытие оригинальных препаратов при пациенте и клиническая безопасность.",
+        b3_t: "Сохранение естественных пропорций лица", b3_d: "Минимальные точечные коррекции вместо избыточного объёма.",
+        why_title: "Почему Др. Косметолог Первиз?", why_desc: "Клиническая стерильность, точная диагностика и индивидуальный план.",
+        w1: "✓ Подробный анализ кожи и анатомии перед процедурой",
+        w2: "✓ Оригинальные сертифицированные препараты",
+        w3: "✓ Врачебное сопровождение после процедуры",
+        form_title: "Онлайн-запись", form_desc: "Оставьте контакты, и мы свяжемся с вами в ближайшее время.",
+        submit_btn: "Отправить заявку", sent: "Заявка принята! Контакт: @kosmetoloq_perviz."
+      },
+      en: {
+        nav_services: "Treatments", nav_blog: "Blog & Advice", nav_book: "Consultation", cta_book: "Book Now",
+        kicker: "DR. KOSMETOLOQ PERVIZ • AESTHETIC MEDICINE",
+        hero_title: "A scientific, aesthetic approach preserving natural beauty.",
+        hero_lead: "Safe, certified cosmetology treatments tailored to your individual facial anatomy and skin health.",
+        hero_cta1: "Book Consultation", card_title: "Personalized Aesthetic Plan",
+        card_desc: "Every treatment is customized to your features for balanced, natural-looking results.",
+        p1: "Certified", p2: "Tailored", p3: "Natural",
+        srv_title: "Core Treatments", srv_sub: "Modern aesthetic medicine and clinical skincare.",
+        tag_inj: "Injectables", s1_t: "Contouring & Dermal Fillers", s1_d: "Natural enhancement for lips, cheekbones, jawline, and nasolabial folds.",
+        tag_anti: "Anti-Age", s2_t: "Botulinum Therapy (Botox)", s2_d: "Softening dynamic wrinkles while keeping natural facial expression.",
+        tag_skin: "Skin Care", s3_t: "Biorevitalization & Mesotherapy", s3_d: "Deep hydration, improved elasticity, and restored skin radiance.",
+        book_link: "Book visit →", blog_title: "Patient Blog & Guidance",
+        blog_sub: "Essential tips before and after your aesthetic procedures.",
+        b1_t: "First 48 hours aftercare rules", b1_d: "Post-injection guidance on heat exposure, workouts, and sun protection.",
+        b2_t: "Why certified products matter", b2_d: "Opening authentic, sealed preparations in front of the patient for full safety.",
+        b3_t: "Preserving natural facial proportions", b3_d: "Subtle refinements that highlight your features rather than overfilling.",
+        why_title: "Why Dr. Kosmetoloq Perviz?", why_desc: "Clinical hygiene, accurate assessment, and personalized care.",
+        w1: "✓ Detailed facial and skin assessment before treatment",
+        w2: "✓ Internationally certified, authentic products",
+        w3: "✓ Post-procedure follow-up and medical support",
+        form_title: "Online Appointment", form_desc: "Leave your details and we will contact you shortly.",
+        submit_btn: "Send Request", sent: "Request received! Contact: @kosmetoloq_perviz."
+      }
+    };
+
+    let lang = "az";
+    function applyLang() {
+      document.documentElement.lang = lang;
+      const d = UI[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        lang = btn.dataset.lang;
+        applyLang();
+      };
+    });
+
+    document.getElementById("themeBtn").onclick = () => {
+      const r = document.documentElement;
+      r.dataset.theme = r.dataset.theme === "light" ? "dark" : "light";
+    };
+
+    document.getElementById("bookForm").onsubmit = (e) => {
+      e.preventDefault();
+      document.getElementById("bookStatus").textContent = UI[lang].sent;
+      e.target.reset();
+    };
+
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    applyLang();
+  </script>
+</body>
+</html>
